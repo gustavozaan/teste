@@ -6,6 +6,7 @@ public class Main {
     private final static PetMachine PetMachine = new PetMachine();
 
     public static void main(String[] args){
+        scanner.useDelimiter("\\n");
         var option = -1;
 
         do{
@@ -23,17 +24,56 @@ public class Main {
             option = scanner.nextInt();
 
             switch (option){
+                case 1 -> PetMachine.takeAShower();
+                case 2 -> setWater();
+                case 3 -> setShampoo();
+                case 4 -> verifyWater();
+                case 5 -> verifyShampoo();
+                case 6 -> checkIfHasPetInMachine();
                 case 7 -> setPetInPetMachine();
+                case 8 -> PetMachine.removePet();
+                case 9 -> PetMachine.wash();
+                case 0 -> System.exit(0);
+                default -> System.out.println("Opção invalida");
             }
 
         } while(option !=0);
 
     }
 
+    private static void setWater(){
+        System.out.println("Tentando colocar água na máquina");
+        PetMachine.addWater();
+    }
+
+    private static void setShampoo(){
+        System.out.println("Tentando colocar shampoo na máquina");
+        PetMachine.addShampoo();
+    }
+
+    private static void verifyWater() {
+        var amout = PetMachine.getWater();
+        System.out.println("A Máquina está no momento com " + amout + " litro(s) de água");
+    }
+
+    private static void verifyShampoo() {
+        var amout = PetMachine.getShampoo();
+        System.out.println("A Máquina está no momento com " + amout + " litro(s) de shampoo");
+    }
+
+    private static void checkIfHasPetInMachine(){
+        var hasPet = PetMachine.hasPet();
+        System.out.println(hasPet ? "Tem pet na máquina" : "Não tem pet na maquina");
+    }
+
     public static void setPetInPetMachine(){
-        System.out.println("Informe o nome do pet");
-        var name = scanner.next();
+        var name = "";
+        while(name == null || name.isEmpty()){
+            System.out.println("Informe o nome do pet");
+            name = scanner.next();
+        }
         var pet = new Pet(name);
         PetMachine.setPet(pet);
+        System.out.println("O pet " + pet.getName() + " foi colocado na máquina");
     }
 }
